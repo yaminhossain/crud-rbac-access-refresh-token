@@ -3,9 +3,11 @@ import { authRouter } from "./modules/auth/auth.route";
 import { userRouter } from "./modules/user/user.route";
 import { blogRouter } from "./modules/blog/blog.route";
 import globalErrorHandler from "./middlewares/globalErrorHandler";
+import cookieParser from "cookie-parser";
 
 const app: Application = express();
 app.use(express.json());
+app.use(cookieParser());
 
 // server init
 app.get("/", (req: Request, res: Response) => {
