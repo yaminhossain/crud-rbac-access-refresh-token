@@ -4,7 +4,11 @@ import { authServices } from "./auth.service";
 const loginUser = async (req: Request, res: Response) => {
   try {
     const { email, password, role_id } = req.body;
-    const result = await authServices.logInUserIntoDB({email, password, role_id });
+    const result = await authServices.logInUserIntoDB({
+      email,
+      password,
+      role_id,
+    });
 
     res.cookie("access_token", result.accessToken, {
       httpOnly: true,
@@ -33,4 +37,27 @@ const loginUser = async (req: Request, res: Response) => {
   }
 };
 
-export const authController = { loginUser };
+const generateAccessToken = async (req: Request, res: Response) => {
+  try {
+    const result =await authServices.generateAccessToken(req.cookies.refresh_token);
+    res
+      .status(200)
+      .cookie("access_token", result, {
+        httpOnly: true,
+        secure: false,
+        sameSite: "lax",
+      })
+      .send({
+        success: true,
+        message: "new access token created successfully",
+      });
+  } catch (error: unknown) {
+    res.status(500).send({
+      success: false,
+      message: error instanceof Error ? error.message : "Something Went Wrong",
+      error,
+    });
+  }
+};
+
+export const authController = { loginUser, generateAccessToken };
