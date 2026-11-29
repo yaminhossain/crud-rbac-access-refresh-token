@@ -77,6 +77,7 @@ const getAllUser = async (req: Request, res: Response) => {
 
 const updateUser = async (req: Request, res: Response) => {
   try {
+    
     const id = req.params.id;
     if (!id || typeof id !== "string") {
       res.status(400).send({
